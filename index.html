@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zelvane Digital (checkout.zelvanedigital.com) | Official Gumroad Studio &amp; Client Portal</title>
+  <meta name="description" content="Official Gumroad profile and client payment portal for Zelvane Digital (checkout.zelvanedigital.com). Fast UK small business websites, 24/7 AI receptionists, and fixed GBP packages. Built to be chosen.">
+  <meta name="theme-color" content="#F4EEDF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08100F" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    const __zelvaneMem = {};
+    function safeGet(k) {
+      try { const v = window["local" + "Storage"].getItem(k); if (v !== null) return v; } catch (_) {}
+      return __zelvaneMem[k] || null;
+    }
+    function safeSet(k, v) {
+      __zelvaneMem[k] = String(v);
+      try { window["local" + "Storage"].setItem(k, String(v)); } catch (_) {}
+    }
+    (function() {
+      const saved = safeGet("zelvane_gumroad_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+
+      // 5. Official Gumroad Injected Catalogue (#gumroad-data & #gumroad-prices) Reader
+      const dataEl = document.querySelector("script[id=\"gumroad-data\"]");
+      const countEl = document.getElementById("gumroad-catalogue-count");
+      const loadMoreBtn = document.getElementById("gumroad-load-more-btn");
+      const gridEl = document.getElementById("products-grid");
+
+      if (dataEl && gridEl) {
+        try {
+          const gData = JSON.parse(dataEl.textContent || "{}");
+          const liveProducts = Array.isArray(gData.products) ? gData.products : [];
+          let totalCount = typeof gData.products_total === "number" ? gData.products_total : liveProducts.length;
+          let loadedCount = liveProducts.length;
+
+          function updateCountLabel(shown, total) {
+            if (countEl && total > 0) {
+              countEl.textContent = `Showing ${shown} of ${total} products`;
+            }
+          }
+
+          if (liveProducts.length > 0) {
+            updateCountLabel(loadedCount, totalCount);
+            if (loadMoreBtn && totalCount > loadedCount && window.gumroadProducts && typeof window.gumroadProducts.request === "function") {
+              loadMoreBtn.hidden = false;
+              loadMoreBtn.addEventListener("click", () => {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.textContent = "Loading more products...";
+                window.gumroadProducts.request({ offset: loadedCount, limit: 100 }).then((res) => {
+                  if (res && res.success && Array.isArray(res.products)) {
+                    loadedCount += res.products.length;
+                    if (typeof res.productsTotal === "number") totalCount = res.productsTotal;
+                    updateCountLabel(loadedCount, totalCount);
+                  }
+                  loadMoreBtn.disabled = false;
+                  loadMoreBtn.textContent = "Load more products ↓";
+                  if (loadedCount >= totalCount) loadMoreBtn.hidden = true;
+                }).catch(() => {
+                  loadMoreBtn.disabled = false;
+                  loadMoreBtn.textContent = "Load more products ↓";
+                });
+              });
+            }
+          }
+        } catch (_) {}
+      }
+
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F4EEDF;
+      --surface: #FAF6EA;
+      --surface-2: #EBE3D0;
+      --ink: #0C1614;
+      --muted: #5A6560;
+      --line: rgba(12, 22, 20, 0.14);
+      --line-strong: rgba(12, 22, 20, 0.26);
+      --accent: #0A6F61;
+      --accent-hover: #085A4F;
+      --on-accent: #FBF8EF;
+      --accent-subtle: rgba(10, 111, 97, 0.09);
+      --badge-amber-bg: rgba(122, 75, 5, 0.1);
+      --badge-amber-text: #7A4B05;
+      --shadow-sm: 0 2px 10px rgba(12, 22, 20, 0.06);
+      --shadow-md: 0 16px 40px rgba(12, 22, 20, 0.09);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --container: 1240px;
+      --gutter: clamp(1.15rem, 4vw, 2.5rem);
+      --radius-sm: 3px;
+      --radius-md: 5px;
+      --radius-lg: 8px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #08100F;
+      --surface: #0F1B19;
+      --surface-2: #152421;
+      --ink: #F1ECDD;
+      --muted: #9DB0AB;
+      --line: rgba(241, 236, 221, 0.14);
+      --line-strong: rgba(241, 236, 221, 0.26);
+      --accent: #3DD6B5;
+      --accent-hover: #6BE3C8;
+      --on-accent: #06201B;
+      --accent-subtle: rgba(61, 214, 181, 0.1);
+      --badge-amber-bg: rgba(245, 185, 113, 0.14);
+      --badge-amber-text: #F5B971;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 20px 46px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-size: 100%; }
+    body {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 0.16vw + 0.96rem, 1.1rem);
+      line-height: 1.62;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.22em; transition: color 180ms ease; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(3.5rem, 7vw, 6.25rem); border-bottom: 1px solid var(--line); }
+    .section-alt { background: var(--surface-2); }
+
+    h1, h2, h3, h4, .serif { font-family: var(--font-display); font-weight: 400; color: var(--ink); text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 5.2vw + 0.6rem, 4.75rem); line-height: 1.02; letter-spacing: -0.028em; }
+    h2 { font-size: clamp(1.85rem, 3.4vw + 0.4rem, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; }
+    h3 { font-size: clamp(1.28rem, 1.8vw + 0.35rem, 1.65rem); line-height: 1.2; }
+
+    .mono { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 600; letter-spacing: 0.05em; }
+    .muted { color: var(--muted); }
+
+    /* Top Bar & Header */
+    .top-banner {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 0.55rem var(--gutter);
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    [data-theme="dark"] .top-banner { background: var(--surface-2); color: var(--ink); }
+    .top-banner-inner {
+      max-width: var(--container);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+    .badge-accent {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .header-inner {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: 0.85rem var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    @media (min-width: 920px) { .nav-links { display: flex; } }
+    .nav-links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+
+    .header-actions { display: flex; align-items: center; gap: 0.55rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 46px;
+      padding: 0.7rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .btn-sm { min-height: 40px; padding: 0.45rem 0.9rem; font-size: 0.84rem; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover { background: var(--surface-2); border-color: var(--ink); color: var(--ink); }
+
+    /* Profile Hero */
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: end;
+    }
+    @media (min-width: 980px) { .hero-grid { grid-template-columns: 7fr 5fr; } }
+    .profile-avatar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .avatar-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-lead {
+      font-size: clamp(1.08rem, 1.25vw, 1.26rem);
+      color: var(--ink);
+      margin-top: 1.15rem;
+      margin-bottom: 1.75rem;
+      max-width: 58ch;
+    }
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 1.1rem;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .stat-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+    .stat-val { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.05; color: var(--ink); }
+
+    /* Filter Bar & Product Grid */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .search-input {
+      min-height: 42px;
+      padding: 0.55rem 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      min-width: 250px;
+    }
+
+    .products-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 820px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1140px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .product-card.is-featured {
+      border-top: 4px solid var(--accent);
+    }
+    .product-top { display: grid; gap: 0.75rem; }
+    .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .price-pill {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .feature-list li { display: flex; align-items: baseline; gap: 0.5rem; }
+    .feature-list li::before { content: "✓"; color: var(--accent); font-family: var(--font-mono); font-weight: 600; }
+
+    /* Interactive Package Matcher */
+    .matcher-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: grid;
+      gap: 1.75rem;
+    }
+    @media (min-width: 920px) { .matcher-box { grid-template-columns: 7fr 5fr; align-items: center; } }
+    .matcher-options { display: grid; gap: 0.75rem; }
+    .matcher-radio {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .matcher-radio:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+    }
+    .matcher-radio input { width: 18px; height: 18px; margin-top: 0.2rem; accent-color: var(--accent); flex-shrink: 0; }
+    .matcher-result {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    /* Gumroad Follow Form Section */
+    .follow-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 860px) { .follow-card { grid-template-columns: 6fr 6fr; align-items: center; } }
+    .follow-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .follow-input {
+      flex: 1 1 240px;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .follow-input:focus { outline: none; border-color: var(--accent); }
+    .follow-message {
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      min-height: 1.3em;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      background: var(--surface-2);
+      border-top: 1px solid var(--line-strong);
+      padding: 2.5rem 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="top-banner" aria-label="Founding offer notice">
+    <div class="top-banner-inner">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;">
+        <span class="badge-accent">Founding Spots: 5 of 5 Left</span>
+        <span><strong>Zelvane Site £495</strong> (normally £595). We build a working homepage preview before you pay a penny.</span>
+      </div>
+      <a href="#products" style="font-weight:600;color:inherit;">View Packages &amp; Product Links &darr;</a>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" aria-label="Zelvane Digital Gumroad Profile">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="8" width="36" height="7" fill="var(--ink)"/>
+          <rect x="6" y="33" width="36" height="7" fill="var(--ink)"/>
+          <polygon points="31,15 42,15 17,33 6,33" fill="var(--accent)"/>
+        </svg>
+        <div>
+          <span class="brand-title">Zelvane Digital</span>
+          <span class="handle-pill">checkout.zelvanedigital.com</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Profile navigation">
+        <a href="#products">Packages &amp; Deposits</a>
+        <a href="#finder">Package Finder</a>
+        <a href="#concepts">5 Concept Sites</a>
+        <a href="#onboarding">Upload Client Assets</a>
+        <a href="#subscribe">Newsletter</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle-btn" aria-label="Toggle light or dark mode">
+          <span id="theme-toggle-label">Dark Mode</span>
+        </button>
+        <a href="https://zelvanedigital.com/#preview-cta" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Request Free £0 Preview &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="profile-avatar-row">
+              <div class="avatar-box" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="8" width="36" height="7" fill="var(--ink)"/>
+                  <rect x="6" y="33" width="36" height="7" fill="var(--ink)"/>
+                  <polygon points="31,15 42,15 17,33 6,33" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mono" style="color:var(--accent);font-weight:600;">Official Gumroad Profile &middot; checkout.zelvanedigital.com</div>
+                <div class="muted" style="font-size:0.88rem;">Adesh (trading as Zelvane Digital) &middot; Web &amp; AI Studio for UK Small Businesses</div>
+              </div>
+            </div>
+
+            <h1>Built to be chosen. Seen before you pay.</h1>
+            <p class="hero-lead">Welcome to the official Gumroad storefront for <strong>Zelvane Digital</strong>. Whether you've just approved your free live homepage preview and are ready to lock in your build slot, or you want us to run your website, AI receptionist, and local Google presence in one place, pick your package below to open its product page.</p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="#products" class="btn btn-primary">Browse Studio Packages &darr;</a>
+              <a href="https://zelvanedigital.com" target="_blank" rel="noopener" class="btn btn-secondary">Visit Main Studio Website &#8599;</a>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Studio guarantees">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <span class="mono" style="color:var(--accent);">How Our Storefront Works</span>
+              <span class="handle-pill">GBP (£) Fixed Pricing</span>
+            </div>
+            <p style="font-size:0.94rem;">Every package includes your official <strong>Client Welcome Pack, 3-Step Launch Checklist, and Written 100% Code Ownership &amp; Rights Transfer Agreement</strong> delivered immediately upon payment.</p>
+            <div class="stat-grid">
+              <div class="stat-cell">
+                <span class="mono">Preview First</span>
+                <div class="stat-val">£0 Upfront</div>
+                <span class="muted" style="font-size:0.78rem;">2–3 working days</span>
+              </div>
+              <div class="stat-cell">
+                <span class="mono">Zelvane Site</span>
+                <div class="stat-val">£495</div>
+                <span class="muted" style="font-size:0.78rem;">Founding price (£250 deposit)</span>
+              </div>
+              <div class="stat-cell">
+                <span class="mono">Zelvane Complete</span>
+                <div class="stat-val">£1,500</div>
+                <span class="muted" style="font-size:0.78rem;">Includes 1st month + AI</span>
+              </div>
+              <div class="stat-cell">
+                <span class="mono">Code &amp; Rights</span>
+                <div class="stat-val">100% Yours</div>
+                <span class="muted" style="font-size:0.78rem;">Written transfer on finish</span>
+              </div>
+            </div>
+            <div class="mono" style="font-size:0.74rem;padding-top:0.25rem;">Questions before booking? Email <a href="mailto:client@zelvanedigital.com" style="color:var(--accent);font-weight:600;text-decoration:underline;">client@zelvanedigital.com</a></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT PAGES DIRECTORY (LINKS TO GUMROAD PRODUCT PAGES) -->
+    <section class="section section-alt" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div style="margin-bottom:2rem;display:grid;gap:0.5rem;">
+          <span class="num">01 // OFFICIAL GUMROAD PRODUCT PAGES</span>
+          <h2 id="products-heading">Select a package or deposit to open its Gumroad product page.</h2>
+          <p class="muted">Click any package card below to view full details and complete your payment on its dedicated Gumroad product page.</p>
+        </div>
+
+        <div class="controls-row">
+          <div class="filter-chips" role="toolbar" aria-label="Filter Gumroad products">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All Products (6)</button>
+            <button type="button" class="chip" data-filter="website" aria-pressed="false">Website Builds &amp; Deposits</button>
+            <button type="button" class="chip" data-filter="complete" aria-pressed="false">Web + AI Partnership</button>
+            <button type="button" class="chip" data-filter="addons" aria-pressed="false">Care Plan &amp; Add-Ons</button>
+          </div>
+          <input type="search" id="product-search" class="search-input" placeholder="Search packages, deposit, care plan..." aria-label="Search products">
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <!-- PRODUCT 1: £250 DEPOSIT -->
+          <article class="product-card is-featured" data-category="website">
+            <div class="product-top">
+              <div class="product-meta">
+                <span class="handle-pill">Most Popular After Preview</span>
+                <span class="price-pill" data-gumroad-product="zelvane-deposit">£250</span>
+              </div>
+              <h3>Zelvane Site: 50% Kickoff Deposit</h3>
+              <p class="muted" style="font-size:0.92rem;">Happy with the free live homepage preview we built for your business? Pay the 50% kickoff deposit (£250) to lock in your £495 Founding Price slot and start your full build.</p>
+              <ul class="feature-list">
+                <li>Locks in £495 Founding Price (normally £595)</li>
+                <li>Remaining £245 paid only when your full site is ready</li>
+                <li>Includes 2 full rounds of changes &amp; Zoho asset upload link</li>
+                <li>Instant Client Welcome Pack &amp; Kickoff Checklist download</li>
+              </ul>
+            </div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-deposit?wanted=true" class="btn btn-primary" style="width:100%;">View £250 Deposit Product Page &rarr;</a>
+          </article>
+
+          <!-- PRODUCT 2: £495 FULL ZELVANE SITE -->
+          <article class="product-card is-featured" data-category="website">
+            <div class="product-top">
+              <div class="product-meta">
+                <span class="handle-pill">Founding Offer (5 Spots)</span>
+                <span class="price-pill" data-gumroad-product="zelvane-site">£495</span>
+              </div>
+              <h3>Zelvane Site: Full Website Package (100%)</h3>
+              <p class="muted" style="font-size:0.92rem;">Complete one-off payment for your custom mobile-first website (or final balance settlement). Built for speed, local Google searches, and phone enquiries.</p>
+              <ul class="feature-list">
+                <li>Custom mobile-first website + click-to-call &amp; WhatsApp bar</li>
+                <li>Enquiry form, Google Maps &amp; LocalBusiness SEO setup</li>
+                <li>Two proper rounds of tweaks before launch</li>
+                <li>100% ownership of code files &amp; written rights transfer</li>
+              </ul>
+            </div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-site?wanted=true" class="btn btn-primary" style="width:100%;">View £495 Zelvane Site Page &rarr;</a>
+          </article>
+
+          <!-- PRODUCT 3: £1,500 ZELVANE COMPLETE -->
+          <article class="product-card is-featured" data-category="complete">
+            <div class="product-top">
+              <div class="product-meta">
+                <span class="handle-pill">Flagship Web + AI System</span>
+                <span class="price-pill" data-gumroad-product="zelvane-complete">£1,500</span>
+              </div>
+              <h3>Zelvane Complete: Setup &amp; Month 1 Included</h3>
+              <p class="muted" style="font-size:0.92rem;">We build your website and run the online side of your business: 24/7 AI receptionist, missed-call text-back, bookings, reviews, social posts, and Google profile care.</p>
+              <ul class="feature-list">
+                <li>Bespoke website + unified inbox for calls, texts &amp; emails</li>
+                <li>24/7 AI receptionist &amp; automatic missed-call SMS text-back</li>
+                <li>Online booking calendar + automated Google review links</li>
+                <li>12 social posts/month + first month included (then £500/mo)</li>
+              </ul>
+            </div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-complete?wanted=true" class="btn btn-primary" style="width:100%;">View £1,500 Zelvane Complete Page &rarr;</a>
+          </article>
+
+          <!-- PRODUCT 4: £40/MO CARE PLAN -->
+          <article class="product-card" data-category="addons">
+            <div class="product-top">
+              <div class="product-meta">
+                <span class="mono">Monthly Care Subscription</span>
+                <span class="price-pill" data-gumroad-product="zelvane-care">£40/mo</span>
+              </div>
+              <h3>Zelvane Website Care &amp; Hosting Plan</h3>
+              <p class="muted" style="font-size:0.92rem;">Want us to look after the technical side once your Zelvane Site is live? We handle hosting, security, backups, and your monthly text or price updates.</p>
+              <ul class="feature-list">
+                <li>Fast UK/European edge hosting &amp; SSL security certificate</li>
+                <li>Daily automated backups &amp; 24/7 uptime monitoring</li>
+                <li>Routine monthly text, photo, or price list updates</li>
+                <li>Cancel anytime with 14 days' notice</li>
+              </ul>
+            </div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-care?wanted=true" class="btn btn-secondary" style="width:100%;">View £40/mo Care Plan Page &rarr;</a>
+          </article>
+
+          <!-- PRODUCT 5: £50 ONLINE BOOKING ADD-ON -->
+          <article class="product-card" data-category="addons">
+            <div class="product-top">
+              <div class="product-meta">
+                <span class="mono">One-Off Add-On</span>
+                <span class="price-pill" data-gumroad-product="zelvane-booking-addon">£50</span>
+              </div>
+              <h3>Online Booking Button &amp; Calendar Integration</h3>
+              <p class="muted" style="font-size:0.92rem;">Add a direct appointment or table booking flow to your Zelvane Site so customers can pick a time slot without ringing you first.</p>
+              <ul class="feature-list">
+                <li>Direct booking button wired into your website header &amp; hero</li>
+                <li>Connects to your existing booking system or calendar</li>
+                <li>Mobile-optimised booking drawer experience</li>
+              </ul>
+            </div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-booking-addon?wanted=true" class="btn btn-secondary" style="width:100%;">View £50 Booking Add-On Page &rarr;</a>
+          </article>
+
+          <!-- PRODUCT 6: £120 EXTRA PAGES & BLOG BUNDLE -->
+          <article class="product-card" data-category="addons">
+            <div class="product-top">
+              <div class="product-meta">
+                <span class="mono">Expansion Bundle</span>
+                <span class="price-pill" data-gumroad-product="zelvane-extra-pages">£120</span>
+              </div>
+              <h3>Extra Service Pages &amp; Blog Setup Pack</h3>
+              <p class="muted" style="font-size:0.92rem;">Expand your one-page Zelvane Site with two extra dedicated service or area pages plus a clean blog/guides layout for local Google SEO.</p>
+              <ul class="feature-list">
+                <li>Two extra custom service or local area pages (+£120 value)</li>
+                <li>Structured article/guide template for ongoing SEO posts</li>
+                <li>Full internal linking &amp; sitemap configuration</li>
+              </ul>
+            </div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-extra-pages?wanted=true" class="btn btn-secondary" style="width:100%;">View £120 Expansion Pack Page &rarr;</a>
+          </article>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+          <span class="mono" id="gumroad-catalogue-count" aria-live="polite">Showing 6 of 6 studio packages</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="gumroad-load-more-btn" hidden>Load more products &darr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PACKAGE FINDER -->
+    <section class="section" id="finder" aria-labelledby="finder-heading">
+      <div class="container">
+        <div class="matcher-box">
+          <div style="display:grid;gap:1rem;">
+            <span class="num">02 // QUICK PACKAGE FINDER</span>
+            <h2 id="finder-heading">Not sure which product link you need?</h2>
+            <p class="muted">Pick the option that best matches where you are right now, and we'll point you to the exact Gumroad product page.</p>
+
+            <div class="matcher-options" id="matcher-options">
+              <label class="matcher-radio">
+                <input type="radio" name="stage_match" value="deposit" checked>
+                <div>
+                  <strong>I've seen my free homepage preview and want to pay the 50% deposit to start</strong>
+                  <div class="muted" style="font-size:0.86rem;">Starts your £495 Founding Price build for £250 today, with the final £245 paid on launch.</div>
+                </div>
+              </label>
+
+              <label class="matcher-radio">
+                <input type="radio" name="stage_match" value="full_site">
+                <div>
+                  <strong>I want to pay the full £495 Founding Price for my Zelvane Site in one go</strong>
+                  <div class="muted" style="font-size:0.86rem;">Covers the entire website build upfront with full code &amp; rights handover on completion.</div>
+                </div>
+              </label>
+
+              <label class="matcher-radio">
+                <input type="radio" name="stage_match" value="complete">
+                <div>
+                  <strong>I want Zelvane Complete (Website + 24/7 AI Receptionist + Missed-Call Text-Back)</strong>
+                  <div class="muted" style="font-size:0.86rem;">£1,500 upfront (includes setup and your first full month of management).</div>
+                </div>
+              </label>
+
+              <label class="matcher-radio">
+                <input type="radio" name="stage_match" value="no_preview_yet">
+                <div>
+                  <strong>I haven't requested my free £0 homepage preview yet</strong>
+                  <div class="muted" style="font-size:0.86rem;">Don't pay anything today! Let us build your working preview on a private link first.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <aside class="matcher-result" id="matcher-result" aria-live="polite">
+            <span class="mono" style="color:var(--accent);" id="matcher-badge">RECOMMENDED PRODUCT PAGE</span>
+            <h3 id="matcher-title">Zelvane Site: 50% Kickoff Deposit (£250)</h3>
+            <p class="muted" style="font-size:0.92rem;" id="matcher-desc">Locks in your £495 Founding Price slot and delivers your Client Welcome Pack &amp; asset upload link immediately.</p>
+            <div style="font-family:var(--font-display);font-size:2rem;color:var(--accent);" id="matcher-price">£250 GBP</div>
+            <a href="https://zelvanedigital.gumroad.com/l/zelvane-deposit?wanted=true" class="btn btn-primary" id="matcher-link">Go to £250 Deposit Product Page &rarr;</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 CONCEPT SITES PREVIEW STRIP -->
+    <section class="section section-alt" id="concepts" aria-labelledby="concepts-heading">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:2rem;">
+          <div>
+            <span class="num">03 // LIVE STUDIO BENCHMARKS</span>
+            <h2 id="concepts-heading" style="margin-top:0.35rem;">Five concept websites showing our build standard.</h2>
+          </div>
+          <a href="https://zelvanedigital.com/#work" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Explore All 5 Live Concepts on ZelvaneDigital.com &#8599;</a>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-top">
+              <span class="mono" style="color:var(--accent);">01 // Chelsea Hair Salon Concept</span>
+              <h3>Veloria Atelier</h3>
+              <p class="muted" style="font-size:0.9rem;">Editorial hair &amp; balayage studio with transparent service menus and step-by-step stylist booking.</p>
+            </div>
+            <a href="https://zelvanedigital.com/concepts/veloria-atelier" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Inspect Concept &#8599;</a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-top">
+              <span class="mono" style="color:var(--accent);">02 // Mayfair Law Firm Concept</span>
+              <h3>Ashbourne &amp; Vale LLP</h3>
+              <p class="muted" style="font-size:0.9rem;">Partner-led corporate, property &amp; private client practice with clear fixed-scope fee guides.</p>
+            </div>
+            <a href="https://zelvanedigital.com/concepts/ashbourne-and-vale" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Inspect Concept &#8599;</a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-top">
+              <span class="mono" style="color:var(--accent);">03 // South Kensington Trades Concept</span>
+              <h3>Harker &amp; Vance Plumbing</h3>
+              <p class="muted" style="font-size:0.9rem;">Gas Safe plumbing &amp; heating engineers with live postcode dispatch ETA and boiler estimator.</p>
+            </div>
+            <a href="https://zelvanedigital.com/concepts/harker-and-vance-plumbing" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Inspect Concept &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- POST-PAYMENT ZOHO ASSET UPLOAD PORTAL -->
+    <section class="section" id="onboarding" aria-labelledby="onboarding-heading">
+      <div class="container">
+        <div class="follow-card" style="border-top-color:var(--accent);">
+          <div style="display:grid;gap:0.6rem;">
+            <span class="num">ALREADY PAID YOUR DEPOSIT? // CLIENT KICKOFF</span>
+            <h2 id="onboarding-heading" style="font-size:clamp(1.55rem,2.6vw,2.25rem);">Upload your photos, videos, logo &amp; business details.</h2>
+            <p class="muted" style="font-size:0.95rem;">Once you've completed your £250 deposit or package payment on Gumroad, open our official Project Kickoff Form below to upload your work photos, walkthrough videos, price list, and preview feedback.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;align-items:flex-start;">
+            <a href="https://forms.zohopublic.in/zelvanedigital1/form/ZelvaneDigitalOfficialProjectKickoffWebsiteAssetSu/formperma/cSfDqjorf7yAODVDQhGHS2o76f-LbfJ8mze21qVlCYE" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Open Project Kickoff &amp; Asset Upload Form &rarr;</a>
+            <span class="mono" style="font-size:0.72rem;">Direct Zoho Secure Upload &middot; Supports Photos, Videos, Logos &amp; PDFs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIVE GUMROAD FOLLOW / EMAIL SIGNUP SECTION -->
+    <section class="section" id="subscribe" aria-labelledby="subscribe-heading">
+      <div class="container">
+        <div class="follow-card">
+          <div style="display:grid;gap:0.65rem;">
+            <span class="num">04 // STUDIO DISPATCH &amp; LOCAL GROWTH NOTES</span>
+            <h2 id="subscribe-heading">Get practical UK small business website &amp; AI tips by email.</h2>
+            <p class="muted" style="font-size:0.95rem;">Join business owners receiving occasional, plain-English guides from Adesh on getting more local Google reviews, stopping missed-call leaks, and turning mobile visitors into paying bookings. Zero spam.</p>
+          </div>
+
+          <div>
+            <form action="https://formspree.io/f/xjyyakaz" method="POST" class="follow-form" id="gumroad-follow-form" novalidate>
+              <input type="hidden" name="_subject" value="New Zelvane Digital Studio Dispatch Subscriber (checkout.zelvanedigital.com)">
+              <input type="hidden" name="source" value="checkout.zelvanedigital.com">
+              <label for="gumroad-follow-email" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Your email address</label>
+              <input type="email" id="gumroad-follow-email" name="email" class="follow-input" required autocomplete="email" placeholder="you@yourbusiness.co.uk">
+              <button type="submit" class="btn btn-primary" id="follow-submit-btn">Subscribe to Zelvane Digital Notes &rarr;</button>
+            </form>
+            <p class="follow-message" data-gumroad-follow-message aria-live="polite"></p>
+            <p class="mono" style="font-size:0.7rem;margin-top:0.35rem;">Direct from Adesh at Zelvane Digital &middot; Zero spam &middot; Unsubscribe anytime</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong>Zelvane Digital (checkout.zelvanedigital.com)</strong> &middot; Adesh (trading as Zelvane Digital) &middot; Built to be chosen.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:1.25rem;">
+        <a href="https://zelvanedigital.com" target="_blank" rel="noopener">Main Website</a>
+        <a href="https://zelvanedigital.com/legal/terms" target="_blank" rel="noopener">Terms of Business</a>
+        <a href="https://zelvanedigital.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="mailto:client@zelvanedigital.com">client@zelvanedigital.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // 1. Light / Dark Theme Toggle
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      const themeLabel = document.getElementById("theme-toggle-label");
+      function syncThemeUI() {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        if (themeLabel) themeLabel.textContent = current === "dark" ? "Light Mode" : "Dark Mode";
+      }
+      syncThemeUI();
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", current);
+          safeSet("zelvane_gumroad_theme", current);
+          syncThemeUI();
+        });
+      }
+
+      // 2. Category Filtering & Search
+      const chips = document.querySelectorAll("[data-filter]");
+      const searchInput = document.getElementById("product-search");
+      const cards = document.querySelectorAll("#products-grid .product-card");
+      let activeCategory = "all";
+
+      function filterProducts() {
+        const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category") || "";
+          const matchCat = activeCategory === "all" || cat === activeCategory;
+          const matchSearch = !q || card.textContent.toLowerCase().includes(q);
+          card.hidden = !(matchCat && matchSearch);
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCategory = chip.getAttribute("data-filter") || "all";
+          chips.forEach((c) => c.setAttribute("aria-pressed", c === chip ? "true" : "false"));
+          filterProducts();
+        });
+      });
+      if (searchInput) searchInput.addEventListener("input", filterProducts);
+
+      // 3. Interactive Package Matcher
+      const RECOMMENDATIONS = {
+        deposit: {
+          badge: "RECOMMENDED PRODUCT PAGE",
+          title: "Zelvane Site: 50% Kickoff Deposit (£250)",
+          desc: "Locks in your £495 Founding Price slot and delivers your Client Welcome Pack & asset upload link immediately.",
+          price: "£250 GBP",
+          url: "https://zelvanedigital.gumroad.com/l/zelvane-deposit?wanted=true",
+          btn: "Go to £250 Deposit Product Page →"
+        },
+        full_site: {
+          badge: "FULL ONE-OFF PACKAGE",
+          title: "Zelvane Site: Full Founding Package (£495)",
+          desc: "Complete one-off payment for your bespoke UK business website (normally £595) with 100% ownership on completion.",
+          price: "£495 GBP",
+          url: "https://zelvanedigital.gumroad.com/l/zelvane-site?wanted=true",
+          btn: "Go to £495 Zelvane Site Page →"
+        },
+        complete: {
+          badge: "FLAGSHIP WEB + AI PARTNERSHIP",
+          title: "Zelvane Complete: Setup & Month 1 (£1,500)",
+          desc: "Website, unified inbox, 24/7 AI receptionist, missed-call text-back, bookings, reviews & 12 social posts/mo.",
+          price: "£1,500 GBP",
+          url: "https://zelvanedigital.gumroad.com/l/zelvane-complete?wanted=true",
+          btn: "Go to £1,500 Zelvane Complete Page →"
+        },
+        no_preview_yet: {
+          badge: "STEP 1: SEEN BEFORE YOU PAY",
+          title: "Request Your Free Live Homepage Preview First (£0)",
+          desc: "We build a working homepage preview for your business in 2 to 3 working days so you can test it on your phone before paying a penny.",
+          price: "£0 Upfront",
+          url: "https://zelvanedigital.com/#preview-cta",
+          btn: "Request Free Preview on ZelvaneDigital.com →"
+        }
+      };
+
+      const matcherRadios = document.querySelectorAll('input[name="stage_match"]');
+      const mBadge = document.getElementById("matcher-badge");
+      const mTitle = document.getElementById("matcher-title");
+      const mDesc = document.getElementById("matcher-desc");
+      const mPrice = document.getElementById("matcher-price");
+      const mLink = document.getElementById("matcher-link");
+
+      matcherRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const rec = RECOMMENDATIONS[radio.value] || RECOMMENDATIONS.deposit;
+          if (mBadge) mBadge.textContent = rec.badge;
+          if (mTitle) mTitle.textContent = rec.title;
+          if (mDesc) mDesc.textContent = rec.desc;
+          if (mPrice) mPrice.textContent = rec.price;
+          if (mLink) {
+            mLink.href = rec.url;
+            mLink.textContent = rec.btn;
+          }
+        });
+      });
+
+      // 4. Live Formspree submission for Studio Dispatch newsletter form
+      const followForm = document.getElementById("gumroad-follow-form");
+      const followMsg = document.querySelector("[data-gumroad-follow-message]");
+      const followBtn = document.getElementById("follow-submit-btn");
+      if (followForm && followMsg) {
+        followForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const emailInput = followForm.querySelector('input[name="email"]');
+          const email = emailInput ? emailInput.value.trim() : "";
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+          if (!emailRegex.test(email)) {
+            followMsg.style.color = "#FF8B7B";
+            followMsg.textContent = "Please enter a valid email address (e.g. you@yourbusiness.co.uk).";
+            if (emailInput) emailInput.focus();
+            return;
+          }
+          if (followBtn) {
+            followBtn.disabled = true;
+            followBtn.textContent = "Subscribing...";
+          }
+          followMsg.style.color = "var(--accent)";
+          followMsg.textContent = "";
+          try {
+            const resp = await fetch(followForm.action, {
+              method: "POST",
+              headers: { "Accept": "application/json", "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: email,
+                source: "checkout.zelvanedigital.com",
+                _subject: "New Zelvane Digital Studio Dispatch Subscriber"
+              })
+            });
+            if (resp.ok) {
+              followMsg.style.color = "var(--accent)";
+              followMsg.textContent = "✓ Subscribed! We'll send practical UK website & AI tips to " + email + ".";
+              followForm.reset();
+            } else {
+              throw new Error("Submission failed");
+            }
+          } catch (err) {
+            followMsg.style.color = "#FF8B7B";
+            followMsg.textContent = "Could not submit right now. Please email client@zelvanedigital.com directly.";
+          } finally {
+            if (followBtn) {
+              followBtn.disabled = false;
+              followBtn.textContent = "Subscribe to Zelvane Digital Notes →";
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
